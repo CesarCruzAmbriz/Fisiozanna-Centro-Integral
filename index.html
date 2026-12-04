@@ -225,31 +225,31 @@
       <section
         id="inicio"
         aria-label="Próximos eventos y noticias de Fisiozanna"
-        class="relative bg-brand-lightlime pt-6 pb-16 lg:pt-8 lg:pb-24 overflow-hidden"
+        class="relative bg-brand-lightlime pt-4 pb-16 lg:pt-5 lg:pb-20 overflow-hidden"
       >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <!-- Top Bar: Próximos eventos | Noticias + Prev/Next -->
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 md:mb-6 pb-3 md:pb-4 border-b border-brand-navy/10">
+          <!-- Top Bar: Eventos y Noticias + Prev/Next -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-brand-navy/10">
             <div
               role="tablist"
               aria-label="Secciones destacadas"
-              class="flex flex-wrap items-center gap-1 bg-white/90 p-1 rounded-xl border border-brand-navy/10 max-w-full"
+              class="grid grid-cols-1 md:grid-cols-2 gap-1 bg-white/90 p-1 rounded-xl border border-brand-navy/10 flex-1 min-w-0"
             >
               <button
                 type="button"
                 role="tab"
-                data-category="evento"
+                data-category="posada-navidad"
                 aria-selected="true"
-                class="carousel-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-left leading-snug sm:whitespace-nowrap bg-brand-navy text-white shadow-sm"
+                class="carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug bg-brand-navy text-white shadow-sm"
               >
                 1era Posada Navidad sin Límites
               </button>
               <button
                 type="button"
                 role="tab"
-                data-category="instalaciones-2027"
+                data-category="theraplay-fest"
                 aria-selected="false"
-                class="carousel-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-left leading-snug sm:whitespace-nowrap text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime"
+                class="carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime"
               >
                 Theraplay Fest - Congreso Internacional de Terapia de juego
               </button>
@@ -258,22 +258,22 @@
                 role="tab"
                 data-category="instalaciones-2027"
                 aria-selected="false"
-                class="carousel-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-left leading-snug sm:whitespace-nowrap text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime"
+                class="carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime"
               >
-                ¡Nuevas Instalaciones! - Enero 2027
+                Nuevas instalaciones - Enero 2027
               </button>
               <button
                 type="button"
                 role="tab"
                 data-category="kidzany"
                 aria-selected="false"
-                class="carousel-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-left leading-snug sm:whitespace-nowrap text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime"
+                class="carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime"
               >
-                KIDZANY - Primer tienda física especializada a nivel nacional
+                Kidzany - Primer tienda física especializada a nivel nacional
               </button>
             </div>
 
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 shrink-0">
               <button
                 id="carousel-prev"
                 type="button"
@@ -307,7 +307,7 @@
             <div id="slide-content" class="lg:col-span-6 order-2 lg:order-1 flex flex-col justify-between py-1 lg:py-2">
               <div>
                 <p id="slide-meta" class="text-xs sm:text-sm font-semibold text-[#5a7d15] mb-2 leading-snug">
-                  1era Posada Navidad sin Límites <span aria-hidden="true" class="text-brand-navy/30 mx-2">·</span>
+                  Próximos eventos <span aria-hidden="true" class="text-brand-navy/30 mx-2">·</span>
                   <span class="text-brand-navy/80">Sábado 5 de diciembre · 10:00 AM - 6:00 PM</span>
                   <span aria-hidden="true" class="text-brand-navy/30 mx-2">·</span>
                   <span class="text-brand-navy/70">Galerías Las Ánimas (Blvd. Atlixco 3156), Puebla</span>
@@ -408,7 +408,7 @@
               <div id="slide-image-frame" class="relative h-[280px] sm:h-[380px] lg:h-[460px] w-full rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-[#0b132b]">
                 <img
                   id="slide-image"
-                  src="Gemini_Generated_Image_qjmvp4qjmvp4qjmv_2d5fd4e1.jpeg"
+                  src="/assets/aistudio/Gemini_Generated_Image_qjmvp4qjmvp4qjmv_2d5fd4e1.jpeg"
                   alt="Cartel oficial de la 1era Posada Navidad sin Límites el sábado 5 de diciembre en Galería Las Ánimas, Blvd. Atlixco 3156, Puebla"
                   class="w-full h-full object-contain transition-opacity duration-300"
                 />
@@ -1375,15 +1375,15 @@
         // 1. Carousel Data (Próximos eventos y Noticias)
         const slides = [
           {
-            category: '1era Posada Navidad sin Límites',
-            categoryLabel: 'Noticias',
+            category: 'posada-navidad',
+            categoryLabel: 'Próximos eventos',
             dateOrMeta: 'Sábado 5 de diciembre · 10:00 AM - 6:00 PM',
             modality: 'Galerías Las Ánimas (Blvd. Atlixco 3156), Puebla',
             title: '1era Posada Navidad sin Límites',
             description:
               'Un encuentro gratuito por la neurodiversidad, el cuidado infantil y el bienestar familiar con gran rifa de premios y servicios, talleres, pláticas, música, pintacaritas, piñatas y Refugio de Calma.',
             highlight: 'Entrada gratuita · Corte de listón 12:00 PM · Encendido del árbol 5:00 PM · Rifas 1:30 PM, 3:30 PM y 5:30 PM',
-            image: 'Gemini_Generated_Image_qjmvp4qjmvp4qjmv_2d5fd4e1.jpeg',
+            image: '/assets/aistudio/Gemini_Generated_Image_qjmvp4qjmvp4qjmv_2d5fd4e1.jpeg',
             imageAlt: 'Cartel oficial de la 1era Posada Navidad sin Límites el sábado 5 de diciembre en Galería Las Ánimas, Blvd. Atlixco 3156, Puebla',
             fit: 'contain',
             frameBg: 'bg-[#0b132b]',
@@ -1404,16 +1404,16 @@
             },
           },
           {
-            category: 'Theraplay Fest - Congreso Internacional de Terapia de juego',
-            categoryLabel: 'Noticias',
+            category: 'theraplay-fest',
+            categoryLabel: 'Próximos eventos',
             dateOrMeta: '11 y 12 de diciembre 2026',
             modality: 'Patrocinadores Oficiales · CCU BUAP, Puebla',
             title: '5° Congreso Internacional de Terapia de Juego y 7° Congreso Nacional de Estimulación Temprana',
             description:
               'Fisiozanna y Kidzany participan como patrocinadores oficiales de Theraplay Fest, dos encuentros especializados en terapia de juego y estimulación temprana en el CCU BUAP, Puebla.',
-            highlightImage: 'theraplay fest patrocinio.png',
+            highlightImage: '/assets/aistudio/image_544acb7b.png',
             highlightImageAlt: 'Theraplay Fest - Patrocinador Oficial: Kidzany y Fisiozanna',
-            image: 'Gemini_Generated_Image_zfx3wvzfx3wvzfx3_b14cec5b.jpeg',
+            image: '/assets/aistudio/Gemini_Generated_Image_zfx3wvzfx3wvzfx3_b14cec5b.jpeg',
             imageAlt: 'Cartel del 5° Congreso Internacional de Terapia de Juego y 7° Congreso Nacional de Estimulación Temprana Theraplay Fest en CCU BUAP, Puebla, 11 y 12 de diciembre 2026',
             fit: 'contain',
             frameBg: 'bg-[#0b132b]',
@@ -1437,7 +1437,7 @@
             description:
               'Seguimos ampliando nuestro Centro Integral en Galerías Las Ánimas para potenciar el neurodesarrollo infantil con nuevas áreas especializadas: Acuaterapia, Cuarto Sensorial, Rehabilitación Cognitiva, Ludoteca, Cabina PediaSuit, Área de Psicología y Neurorehabilitación.',
             highlight: 'Apertura enero 2027 en Galerías Las Ánimas · Acuaterapia · Cuarto Sensorial · Rehabilitación Cognitiva · Ludoteca · Cabina PediaSuit · Psicología · Neurorehabilitación',
-            image: 'image_bd011f7a.png',
+            image: '/assets/aistudio/image_bd011f7a.png',
             imageAlt: 'Infografía de la apertura en enero 2027 de las nuevas instalaciones de Fisiozanna en Galerías Las Ánimas: Acuaterapia, Cuarto Sensorial, Rehabilitación Cognitiva, Ludoteca, Cabina PediaSuit, Área de Psicología y Neurorehabilitación',
             fit: 'contain',
             frameBg: 'bg-white',
@@ -1457,7 +1457,7 @@
             description:
               'Celebramos la apertura de Kidzany en Galerías Las Ánimas, Puebla: la primera tienda física especializada a nivel nacional con materiales terapéuticos, equipamiento sensorial y herramientas prácticas para el neurodesarrollo.',
             highlight: 'Galerías Las Ánimas, Puebla · La primer tienda física especializada a nivel nacional para acompañar el desarrollo infantil',
-            image: 'image_ad31579b.png',
+            image: '/assets/aistudio/image_ad31579b.png',
             imageAlt: 'Apertura de Kidzany, la primer tienda física especializada a nivel nacional en Galerías Las Ánimas, Puebla',
             fit: 'contain',
             frameBg: 'bg-white',
@@ -1609,10 +1609,10 @@
             tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
             if (isSelected) {
               tab.className =
-                'carousel-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-left leading-snug sm:whitespace-nowrap bg-brand-navy text-white shadow-sm';
+                'carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug bg-brand-navy text-white shadow-sm';
             } else {
               tab.className =
-                'carousel-tab px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-left leading-snug sm:whitespace-nowrap text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime';
+                'carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime';
             }
           });
         }
