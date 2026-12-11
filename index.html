@@ -88,72 +88,98 @@
       @keyframes fadeIn {
         from {
           opacity: 0;
-          transform: translate3d(0, 10px, 0);
+          transform: translate3d(0, 18px, 0) scale(0.985);
         }
         to {
           opacity: 1;
-          transform: translate3d(0, 0, 0);
+          transform: translate3d(0, 0, 0) scale(1);
         }
       }
       @keyframes slideImageEnter {
         from {
-          opacity: 0.35;
-          transform: scale(1.04);
+          opacity: 0.15;
+          transform: scale(1.08) translate3d(12px, 0, 0);
+          filter: blur(3px);
         }
         to {
           opacity: 1;
-          transform: scale(1);
+          transform: scale(1) translate3d(0, 0, 0);
+          filter: blur(0);
         }
       }
       @keyframes floatSlow {
         0%,
         100% {
-          transform: translate3d(0, 0, 0);
+          transform: translate3d(0, 0, 0) rotate(0deg);
         }
         50% {
-          transform: translate3d(0, -6px, 0);
+          transform: translate3d(0, -10px, 0) rotate(0.8deg);
         }
       }
       @keyframes softPulseRing {
         0% {
-          box-shadow: 0 0 0 0 rgba(161, 200, 76, 0.45);
+          box-shadow: 0 0 0 0 rgba(161, 200, 76, 0.55);
         }
         70% {
-          box-shadow: 0 0 0 10px rgba(161, 200, 76, 0);
+          box-shadow: 0 0 0 14px rgba(161, 200, 76, 0);
         }
         100% {
           box-shadow: 0 0 0 0 rgba(161, 200, 76, 0);
         }
       }
+      @keyframes sheenSweep {
+        0% {
+          transform: translateX(-140%) skewX(-20deg);
+        }
+        35%,
+        100% {
+          transform: translateX(240%) skewX(-20deg);
+        }
+      }
       .slide-enter {
-        animation: fadeIn 360ms cubic-bezier(0.16, 1, 0.3, 1);
+        animation: fadeIn 460ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       .slide-image-enter {
-        animation: slideImageEnter 520ms cubic-bezier(0.16, 1, 0.3, 1);
+        animation: slideImageEnter 620ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       .float-slow {
-        animation: floatSlow 5.5s ease-in-out infinite;
+        animation: floatSlow 4.2s ease-in-out infinite;
       }
       .pulse-ring {
-        animation: softPulseRing 2.8s ease-out infinite;
+        animation: softPulseRing 2.4s ease-out infinite;
+      }
+      .cta-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-shine::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+        transform: translateX(-140%) skewX(-20deg);
+        animation: sheenSweep 4.8s ease-in-out infinite;
+        pointer-events: none;
       }
       .card-dynamic {
         transition:
-          transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.36s cubic-bezier(0.22, 1.2, 0.36, 1),
+          box-shadow 0.36s cubic-bezier(0.16, 1, 0.3, 1),
           border-color 0.25s ease,
           background-color 0.25s ease;
       }
       .card-dynamic:hover {
-        transform: translate3d(0, -4px, 0);
-        box-shadow: 0 16px 32px -12px rgba(27, 44, 86, 0.14);
+        transform: translate3d(0, -7px, 0) scale(1.015);
+        box-shadow: 0 22px 38px -14px rgba(27, 44, 86, 0.22);
+        border-color: rgba(161, 200, 76, 0.75);
       }
       .img-zoom {
-        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .accent-line {
         transform-origin: center;
-        transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       }
       html.js-ready .accent-line:not(.is-visible) {
         transform: scaleX(0);
@@ -166,33 +192,44 @@
       .reveal-right,
       .reveal-media {
         transition:
-          opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
-        transition-delay: calc(var(--stagger, 0) * 75ms);
-        will-change: opacity, transform;
+          opacity 0.76s cubic-bezier(0.22, 1.12, 0.36, 1),
+          transform 0.76s cubic-bezier(0.22, 1.12, 0.36, 1),
+          filter 0.7s ease-out;
+        transition-delay: calc(var(--stagger, 0) * 80ms);
+        will-change: opacity, transform, filter;
       }
       html.js-ready .reveal-up:not(.is-visible) {
         opacity: 0;
-        transform: translate3d(0, 24px, 0);
+        transform: translate3d(0, 48px, 0) scale(0.95);
+        filter: blur(4px);
+      }
+      html.js-ready .reveal-up[data-exit-dir="top"]:not(.is-visible) {
+        opacity: 0;
+        transform: translate3d(0, -40px, 0) scale(0.96);
+        filter: blur(4px);
       }
       html.js-ready .reveal-left:not(.is-visible) {
         opacity: 0;
-        transform: translate3d(-26px, 0, 0);
+        transform: translate3d(-52px, 14px, 0) scale(0.96) rotate(-1.2deg);
+        filter: blur(4px);
       }
       html.js-ready .reveal-right:not(.is-visible) {
         opacity: 0;
-        transform: translate3d(26px, 0, 0);
+        transform: translate3d(52px, 14px, 0) scale(0.96) rotate(1.2deg);
+        filter: blur(4px);
       }
       html.js-ready .reveal-media:not(.is-visible) {
         opacity: 0;
-        transform: translate3d(0, 20px, 0) scale(0.96);
+        transform: translate3d(0, 36px, 0) scale(0.88);
+        filter: blur(5px);
       }
       html.js-ready .reveal-up.is-visible,
       html.js-ready .reveal-left.is-visible,
       html.js-ready .reveal-right.is-visible,
       html.js-ready .reveal-media.is-visible {
         opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+        filter: blur(0);
       }
       html.js-ready .reveal-settled {
         transition-delay: 0ms !important;
@@ -211,6 +248,7 @@
         html.js-ready .accent-line:not(.is-visible) {
           opacity: 1 !important;
           transform: none !important;
+          filter: none !important;
         }
       }
       ::-webkit-scrollbar {
@@ -284,7 +322,7 @@
               href="https://wa.me/522223626867?text=Hola%20Fisiozanna%2C%20me%20gustar%C3%ADa%20pedir%20informes%20o%20agendar%20una%20cita."
               target="_blank"
               rel="noopener noreferrer"
-              class="bg-brand-navy text-white px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-brand-lime hover:text-brand-navy hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap shrink-0 shadow-sm"
+              class="cta-shine bg-brand-navy text-white px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-brand-lime hover:text-brand-navy hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 whitespace-nowrap shrink-0 shadow-sm"
             >
               Agendar Cita
             </a>
@@ -346,15 +384,16 @@
         aria-label="Próximos eventos y noticias de Fisiozanna"
         class="relative bg-brand-lightlime pt-4 pb-16 lg:pt-5 lg:pb-20 overflow-hidden"
       >
-        <!-- Subtle ambient decorative shapes -->
+        <!-- Subtle ambient decorative shapes with scroll parallax -->
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brand-lime/15 blur-2xl float-slow"
+          data-parallax="0.14"
+          class="pointer-events-none absolute -top-16 -right-16 w-80 h-80 rounded-full bg-brand-lime/20 blur-2xl"
         ></div>
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute bottom-12 -left-16 w-56 h-56 rounded-full border-2 border-brand-navy/5 float-slow"
-          style="animation-delay: 1.5s;"
+          data-parallax="-0.1"
+          class="pointer-events-none absolute bottom-10 -left-14 w-64 h-64 rounded-full border-[3px] border-brand-navy/10"
         ></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -363,23 +402,14 @@
             <div
               role="tablist"
               aria-label="Secciones destacadas"
-              class="grid grid-cols-1 md:grid-cols-2 gap-1 bg-white/90 p-1 rounded-xl border border-brand-navy/10 flex-1 min-w-0"
+              class="grid grid-cols-1 md:grid-cols-3 gap-1 bg-white/90 p-1 rounded-xl border border-brand-navy/10 flex-1 min-w-0"
             >
               <button
                 type="button"
                 role="tab"
-                data-category="posada-navidad"
+                data-category="theraplay-fest"
                 aria-selected="true"
                 class="carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug bg-brand-navy text-white shadow-sm"
-              >
-                1era Posada Navidad sin Límites
-              </button>
-              <button
-                type="button"
-                role="tab"
-                data-category="theraplay-fest"
-                aria-selected="false"
-                class="carousel-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold transition-colors text-left leading-snug text-brand-navy/75 hover:text-brand-navy hover:bg-brand-lightlime"
               >
                 Theraplay Fest - Congreso Internacional de Terapia de juego
               </button>
@@ -408,7 +438,7 @@
                 id="carousel-prev"
                 type="button"
                 aria-label="Diapositiva anterior"
-                class="w-10 h-10 rounded-lg bg-white border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors flex items-center justify-center"
+                class="w-10 h-10 rounded-lg bg-white border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white active:scale-95 transition-all flex items-center justify-center"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -418,7 +448,7 @@
                 id="carousel-next"
                 type="button"
                 aria-label="Siguiente diapositiva"
-                class="w-10 h-10 rounded-lg bg-white border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white transition-colors flex items-center justify-center"
+                class="w-10 h-10 rounded-lg bg-white border border-brand-navy/15 text-brand-navy hover:bg-brand-navy hover:text-white active:scale-95 transition-all flex items-center justify-center"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -438,51 +468,49 @@
               <div>
                 <p id="slide-meta" class="text-xs sm:text-sm font-semibold text-[#5a7d15] mb-2 leading-snug">
                   Próximos eventos <span aria-hidden="true" class="text-brand-navy/30 mx-2">·</span>
-                  <span class="text-brand-navy/80">Sábado 5 de diciembre · 10:00 AM - 6:00 PM</span>
+                  <span class="text-brand-navy/80">11 y 12 de diciembre 2026</span>
                   <span aria-hidden="true" class="text-brand-navy/30 mx-2">·</span>
-                  <span class="text-brand-navy/70">Galerías Las Ánimas (Blvd. Atlixco 3156), Puebla</span>
+                  <span class="text-brand-navy/70">Patrocinadores Oficiales · CCU BUAP, Puebla</span>
                 </p>
 
                 <h1 id="slide-title" class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-brand-navy leading-[1.15] tracking-tight mb-3">
-                  1era Posada Navidad sin Límites
+                  5° Congreso Internacional de Terapia de Juego y 7° Congreso Nacional de Estimulación Temprana
                 </h1>
 
                 <p id="slide-description" class="text-sm sm:text-lg text-slate-600 leading-relaxed mb-4 max-w-xl">
-                  Un encuentro gratuito por la neurodiversidad, el cuidado infantil y el bienestar familiar con gran rifa de premios y servicios, talleres, pláticas, música, pintacaritas, piñatas y Refugio de Calma.
+                  Fisiozanna y Kidzany participan como patrocinadores oficiales de Theraplay Fest, dos encuentros especializados en terapia de juego y estimulación temprana en el CCU BUAP, Puebla.
                 </p>
 
-                <div id="slide-highlight-box" class="bg-white/90 border border-brand-navy/10 rounded-2xl px-4 py-3 mb-5 lg:mb-6 flex items-start gap-3 max-w-xl">
+                <div id="slide-highlight-box" class="hidden bg-white/90 border border-brand-navy/10 rounded-2xl px-4 py-3 mb-5 lg:mb-6 items-start gap-3 max-w-xl">
                   <svg class="w-5 h-5 text-brand-limedark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
                   </svg>
-                  <p id="slide-highlight" class="text-xs sm:text-sm font-semibold text-brand-navy">
-                    Entrada gratuita · Corte de listón 12:00 PM · Encendido del árbol 5:00 PM · Rifas 1:30 PM, 3:30 PM y 5:30 PM
-                  </p>
+                  <p id="slide-highlight" class="text-xs sm:text-sm font-semibold text-brand-navy"></p>
                 </div>
 
                 <div
                   id="slide-highlight-image-box"
-                  class="hidden bg-white border border-brand-navy/10 rounded-2xl p-2 sm:p-2.5 mb-4 max-w-xl shadow-xs"
+                  class="bg-white border border-brand-navy/10 rounded-2xl p-2 sm:p-2.5 mb-4 max-w-xl shadow-xs transition-transform duration-300 hover:scale-[1.01]"
                 >
                   <img
                     id="slide-highlight-image"
-                    src=""
-                    alt=""
+                    src="/assets/aistudio/image_544acb7b.png"
+                    alt="Theraplay Fest - Patrocinador Oficial: Kidzany y Fisiozanna"
                     class="w-full h-auto max-h-24 sm:max-h-28 object-contain mx-auto"
                   />
                 </div>
               </div>
 
               <div class="space-y-3">
-                <div id="slide-cta-row" class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                <div id="slide-cta-row" class="hidden flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                   <a
                     id="slide-primary-cta"
-                    href="https://wa.me/522223626867?text=Hola%20Fisiozanna%2C%20me%20gustar%C3%ADa%20pedir%20informes%20o%20agendar%20una%20cita.%0A%0A*Inter%C3%A9s%3A*%20Registro%20sin%20costo%20para%20participar%20en%20el%20sorteo%20de%20premios%20de%20la%201era%20Posada%20Navidad%20sin%20L%C3%ADmites%20(s%C3%A1bado%205%20de%20diciembre%20en%20Galer%C3%ADas%20Las%20%C3%81nimas%2C%20Blvd.%20Atlixco%203156)."
+                    href="https://wa.me/522223626867?text=Hola%20Fisiozanna%2C%20me%20gustar%C3%ADa%20pedir%20informes%20o%20agendar%20una%20cita."
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group bg-brand-lime text-brand-navy font-bold py-3.5 px-6 rounded-xl shadow-sm hover:bg-[#8fb839] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-center leading-snug"
+                    class="cta-shine group bg-brand-lime text-brand-navy font-bold py-3.5 px-6 rounded-xl shadow-sm hover:bg-[#8fb839] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 hidden items-center justify-center gap-2 text-center leading-snug"
                   >
-                    <span id="slide-primary-cta-label">Registrate sin costo para participar en el sorteo de premios</span>
+                    <span id="slide-primary-cta-label">Más información</span>
                     <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                     </svg>
@@ -499,11 +527,11 @@
                 <!-- Patrocinadores Oficiales / Instagram Links Box -->
                 <div id="slide-sponsors-box" class="bg-white/90 border border-brand-navy/10 rounded-2xl p-3.5 max-w-xl shadow-xs">
                   <p id="slide-sponsors-title" class="text-xs font-bold uppercase tracking-wider text-brand-navy/75 mb-2.5">
-                    Patrocinadores oficiales en Galerías Las Ánimas
+                    Patrocinadores oficiales · Sigue al congreso
                   </p>
                   <div id="slide-sponsors-links" class="flex flex-wrap gap-2.5">
                     <a
-                      href="https://www.instagram.com/fisiozanna.puebla/"
+                      href="https://www.instagram.com/theraplayfest?lqvp=cm1qczZraTYxaGRn"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-2 bg-white text-brand-navy border border-brand-navy/20 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:bg-brand-navy hover:text-white hover:-translate-y-0.5 transition-all duration-200"
@@ -513,20 +541,7 @@
                         <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                       </svg>
-                      <span>Instagram Fisiozanna</span>
-                    </a>
-                    <a
-                      href="https://www.instagram.com/kidzanymexico/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-2 bg-white text-brand-navy border border-brand-navy/20 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:bg-brand-navy hover:text-white hover:-translate-y-0.5 transition-all duration-200"
-                    >
-                      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
-                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                      </svg>
-                      <span>Instagram Kidzany</span>
+                      <span>Instagram Theraplay Fest</span>
                     </a>
                   </div>
                 </div>
@@ -538,9 +553,9 @@
               <div id="slide-image-frame" class="group relative h-[280px] sm:h-[380px] lg:h-[460px] w-full rounded-[1.75rem] lg:rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-[#0b132b]">
                 <img
                   id="slide-image"
-                  src="Gemini_Generated_Image_qjmvp4qjmvp4qjmv_2d5fd4e1.jpeg"
-                  alt="Cartel oficial de la 1era Posada Navidad sin Límites el sábado 5 de diciembre en Galería Las Ánimas, Blvd. Atlixco 3156, Puebla"
-                  class="w-full h-full object-contain img-zoom group-hover:scale-[1.025]"
+                  src="/assets/aistudio/Gemini_Generated_Image_zfx3wvzfx3wvzfx3_b14cec5b.jpeg"
+                  alt="Cartel del 5° Congreso Internacional de Terapia de Juego y 7° Congreso Nacional de Estimulación Temprana Theraplay Fest en CCU BUAP, Puebla, 11 y 12 de diciembre 2026"
+                  class="w-full h-full object-contain img-zoom group-hover:scale-[1.03]"
                 />
               </div>
             </div>
@@ -671,7 +686,17 @@
       </section>
 
       <!-- 3. Servicios y Especialidades -->
-      <section id="servicios" class="py-24 bg-brand-navy relative scroll-mt-20 overflow-x-clip">
+      <section id="servicios" class="py-24 bg-brand-navy relative scroll-mt-20 overflow-hidden">
+        <div
+          aria-hidden="true"
+          data-parallax="0.12"
+          class="pointer-events-none absolute top-24 -right-24 w-80 h-80 rounded-full bg-brand-lime/10 blur-2xl"
+        ></div>
+        <div
+          aria-hidden="true"
+          data-parallax="-0.08"
+          class="pointer-events-none absolute bottom-20 -left-20 w-64 h-64 rounded-full border-2 border-brand-lime/15"
+        ></div>
         <div class="absolute top-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
           <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" style="width: calc(100% + 1.3px); height: 46px;">
             <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3.82V0H0V27.35C59.07,50.47,125.74,59.34,196.4,59.22,238.16,59.15,279.8,58.34,321.39,56.44Z" class="fill-white"></path>
@@ -1503,35 +1528,6 @@
         // 1. Carousel Data (Próximos eventos y Noticias)
         const slides = [
           {
-            category: 'posada-navidad',
-            categoryLabel: 'Próximos eventos',
-            dateOrMeta: 'Sábado 5 de diciembre · 10:00 AM - 6:00 PM',
-            modality: 'Galerías Las Ánimas (Blvd. Atlixco 3156), Puebla',
-            title: '1era Posada Navidad sin Límites',
-            description:
-              'Un encuentro gratuito por la neurodiversidad, el cuidado infantil y el bienestar familiar con gran rifa de premios y servicios, talleres, pláticas, música, pintacaritas, piñatas y Refugio de Calma.',
-            highlight: 'Entrada gratuita · Corte de listón 12:00 PM · Encendido del árbol 5:00 PM · Rifas 1:30 PM, 3:30 PM y 5:30 PM',
-            image: 'Gemini_Generated_Image_qjmvp4qjmvp4qjmv_2d5fd4e1.jpeg',
-            imageAlt: 'Cartel oficial de la 1era Posada Navidad sin Límites el sábado 5 de diciembre en Galería Las Ánimas, Blvd. Atlixco 3156, Puebla',
-            fit: 'contain',
-            frameBg: 'bg-[#0b132b]',
-            primaryCtaLabel: 'Registrate sin costo para participar en el sorteo de premios',
-            prefillReason: 'Registro sin costo para participar en el sorteo de premios de la 1era Posada Navidad sin Límites (sábado 5 de diciembre en Galerías Las Ánimas, Blvd. Atlixco 3156).',
-            sponsorsBox: {
-              title: 'Patrocinadores oficiales en Galerías Las Ánimas',
-              links: [
-                {
-                  label: 'Instagram Fisiozanna',
-                  href: 'https://www.instagram.com/fisiozanna.puebla/',
-                },
-                {
-                  label: 'Instagram Kidzany',
-                  href: 'https://www.instagram.com/kidzanymexico/',
-                },
-              ],
-            },
-          },
-          {
             category: 'theraplay-fest',
             categoryLabel: 'Próximos eventos',
             dateOrMeta: '11 y 12 de diciembre 2026',
@@ -1539,9 +1535,9 @@
             title: '5° Congreso Internacional de Terapia de Juego y 7° Congreso Nacional de Estimulación Temprana',
             description:
               'Fisiozanna y Kidzany participan como patrocinadores oficiales de Theraplay Fest, dos encuentros especializados en terapia de juego y estimulación temprana en el CCU BUAP, Puebla.',
-            highlightImage: 'theraplay fest patrocinio.png',
+            highlightImage: '/assets/aistudio/image_544acb7b.png',
             highlightImageAlt: 'Theraplay Fest - Patrocinador Oficial: Kidzany y Fisiozanna',
-            image: 'Gemini_Generated_Image_zfx3wvzfx3wvzfx3_b14cec5b.jpeg',
+            image: '/assets/aistudio/Gemini_Generated_Image_zfx3wvzfx3wvzfx3_b14cec5b.jpeg',
             imageAlt: 'Cartel del 5° Congreso Internacional de Terapia de Juego y 7° Congreso Nacional de Estimulación Temprana Theraplay Fest en CCU BUAP, Puebla, 11 y 12 de diciembre 2026',
             fit: 'contain',
             frameBg: 'bg-[#0b132b]',
@@ -1565,7 +1561,7 @@
             description:
               'Seguimos ampliando nuestro Centro Integral en Galerías Las Ánimas para potenciar el neurodesarrollo infantil con nuevas áreas especializadas: Acuaterapia, Cuarto Sensorial, Rehabilitación Cognitiva, Ludoteca, Cabina PediaSuit, Área de Psicología y Neurorehabilitación.',
             highlight: 'Apertura enero 2027 en Galerías Las Ánimas · Acuaterapia · Cuarto Sensorial · Rehabilitación Cognitiva · Ludoteca · Cabina PediaSuit · Psicología · Neurorehabilitación',
-            image: 'image_bd011f7a.png',
+            image: '/assets/aistudio/image_bd011f7a.png',
             imageAlt: 'Infografía de la apertura en enero 2027 de las nuevas instalaciones de Fisiozanna en Galerías Las Ánimas: Acuaterapia, Cuarto Sensorial, Rehabilitación Cognitiva, Ludoteca, Cabina PediaSuit, Área de Psicología y Neurorehabilitación',
             fit: 'contain',
             frameBg: 'bg-white',
@@ -1585,7 +1581,7 @@
             description:
               'Celebramos la apertura de Kidzany en Galerías Las Ánimas, Puebla: la primera tienda física especializada a nivel nacional con materiales terapéuticos, equipamiento sensorial y herramientas prácticas para el neurodesarrollo.',
             highlight: 'Galerías Las Ánimas, Puebla · La primer tienda física especializada a nivel nacional para acompañar el desarrollo infantil',
-            image: 'image_ad31579b.png',
+            image: '/assets/aistudio/image_ad31579b.png',
             imageAlt: 'Apertura de Kidzany, la primer tienda física especializada a nivel nacional en Galerías Las Ánimas, Puebla',
             fit: 'contain',
             frameBg: 'bg-white',
@@ -2146,7 +2142,7 @@
           el.addEventListener('click', () => legalModal.classList.add('hidden'));
         });
 
-        // 5. Sticky Header Shadow, Scroll Progress Bar, Scroll-Spy & Scroll-Reveal Choreography
+        // 5. Sticky Header Shadow, Scroll Progress Bar, Parallax, Scroll-Spy & Bidirectional Scroll-Reveal Choreography
         const header = document.getElementById('header');
         const scrollProgress = document.getElementById('scroll-progress');
         const desktopNavLinks = document.querySelectorAll('header nav a.nav-link');
@@ -2157,27 +2153,57 @@
         const revealElements = Array.from(
           document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-media, .accent-line')
         );
+        const parallaxElements = Array.from(document.querySelectorAll('[data-parallax]'));
 
         function markRevealed(el) {
           if (el.classList.contains('is-visible')) return;
+          delete el.dataset.exitDir;
           el.classList.add('is-visible');
           el.addEventListener(
             'transitionend',
             () => {
-              el.classList.add('reveal-settled');
+              if (el.classList.contains('is-visible')) {
+                el.classList.add('reveal-settled');
+              }
             },
             { once: true }
           );
         }
 
-        function revealVisibleElements() {
-          const thresholdY = window.innerHeight * 0.96;
+        function resetRevealed(el, exitDir) {
+          if (!el.classList.contains('is-visible')) return;
+          el.dataset.exitDir = exitDir;
+          el.classList.remove('is-visible', 'reveal-settled');
+        }
+
+        function syncRevealViewport() {
+          const vh = window.innerHeight;
+          const enterBottomY = vh * 0.96;
+          const enterTopY = 8;
+
           revealElements.forEach((el) => {
-            if (el.classList.contains('is-visible')) return;
             const rect = el.getBoundingClientRect();
-            if (rect.top <= thresholdY) {
+            const isCurrentlyVisible = rect.bottom > enterTopY && rect.top < enterBottomY;
+            const isCompletelyOutside = rect.bottom <= -24 || rect.top >= vh + 24;
+
+            if (isCurrentlyVisible) {
               markRevealed(el);
+            } else if (isCompletelyOutside) {
+              resetRevealed(el, rect.bottom <= 0 ? 'top' : 'bottom');
             }
+          });
+        }
+
+        function updateParallax() {
+          if (prefersReducedMotion || parallaxElements.length === 0) return;
+          const vh = window.innerHeight;
+          parallaxElements.forEach((el) => {
+            const speed = parseFloat(el.dataset.parallax || '0');
+            if (!speed) return;
+            const rect = el.getBoundingClientRect();
+            const offsetFromCenter = rect.top + rect.height / 2 - vh / 2;
+            const shift = Math.max(-48, Math.min(48, offsetFromCenter * speed));
+            el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
           });
         }
 
@@ -2207,35 +2233,37 @@
             link.classList.toggle('is-active', matches);
           });
 
-          revealVisibleElements();
+          if (!prefersReducedMotion) {
+            syncRevealViewport();
+            updateParallax();
+          }
         }
 
-        // Enable scroll-reveal hiding only after JS initializes and immediately show above-the-fold items
+        // Enable scroll-reveal hiding only after JS initializes and immediately show in-view items
         document.documentElement.classList.add('js-ready');
         if (prefersReducedMotion) {
           revealElements.forEach((el) => markRevealed(el));
         } else {
-          revealVisibleElements();
+          syncRevealViewport();
+          updateParallax();
           if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver(
               (entries) => {
                 entries.forEach((entry) => {
-                  if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.96) {
+                  const rect = entry.boundingClientRect;
+                  if (entry.isIntersecting) {
                     markRevealed(entry.target);
-                    observer.unobserve(entry.target);
+                  } else if (rect.bottom <= -10 || rect.top >= window.innerHeight + 10) {
+                    resetRevealed(entry.target, rect.bottom <= 0 ? 'top' : 'bottom');
                   }
                 });
               },
               {
-                threshold: 0.06,
-                rootMargin: '0px 0px -30px 0px',
+                threshold: 0.04,
+                rootMargin: '0px 0px -20px 0px',
               }
             );
-            revealElements.forEach((el) => {
-              if (!el.classList.contains('is-visible')) {
-                observer.observe(el);
-              }
-            });
+            revealElements.forEach((el) => observer.observe(el));
           } else {
             revealElements.forEach((el) => markRevealed(el));
           }
